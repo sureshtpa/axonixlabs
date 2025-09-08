@@ -4,8 +4,6 @@
 
 <head>
 
-    <script src="https://cdn.amplitude.com/script/baedfea7ed20819803495442322dcd4b.js"></script><script>window.amplitude.add(window.sessionReplay.plugin({sampleRate: 1}));window.amplitude.init('baedfea7ed20819803495442322dcd4b', {"fetchRemoteConfig":true,"autocapture":{"attribution":true,"fileDownloads":true,"formInteractions":true,"pageViews":true,"sessions":true,"elementInteractions":true,"networkTracking":true,"webVitals":true,"frustrationInteractions":true}});</script>
-
     <meta charset="UTF-8">
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -66,77 +64,11 @@
 
     
 
-    <!-- Amplitude Analytics SDK -->
+    <!-- New Amplitude Analytics Script -->
 
-    <script type="text/javascript">
+    <script src="https://cdn.amplitude.com/script/baedfea7ed20819803495442322dcd4b.js"></script>
 
-      (function(e,t){var n=e.amplitude||{_q:[],_iq:{}};var r=t.createElement("script")
-
-      ;r.type="text/javascript"
-
-      ;r.integrity="sha384-vYYnQ3LPdp/RkQjoKBTGSq0X5F73gXU3G2QopHaREOt9T4YcTQNYNey_k1bEihJa"
-
-      ;r.crossOrigin="anonymous";r.async=true
-
-      ;r.src="https://cdn.amplitude.com/libs/analytics-browser-2.7.4-min.js.gz"
-
-      ;r.onload=function(){if(!e.amplitude.getInstance){e.amplitude.getInstance=function(e){
-
-      e=e?e.toLowerCase():"$default_instance";if(!n._iq[e]){n._iq[e]={_q:[]};}return n._iq[e]
-
-      }}}
-
-      ;var i=t.getElementsByTagName("script")[0];i.parentNode.insertBefore(r,i)
-
-      ;function s(e,t){e.prototype[t]=function(){
-
-      this._q.push([t].concat(Array.prototype.slice.call(arguments,0)));return this}}
-
-      var o=function(){this._q=[];return this}
-
-      ;var a=["add","append","clearAll","prepend","set","setOnce","unset","preInsert","postInsert","remove"]
-
-      ;for(var c=0;c<a.length;c++){s(o,a[c])}n.Identify=o;var u=function(){this._q=[]
-
-      ;return this}
-
-      ;var l=["setProductId","setQuantity","setPrice","setRevenue","setRevenueType","setEventProperties"]
-
-      ;for(var p=0;p<l.length;p++){s(u,l[p])}n.Revenue=u
-
-      ;var d=["init","logEvent","logRevenue","setUserId","setUserProperties","setOptOut","setVersionName","setDomain","setDeviceId","enableTracking","setGlobalUserProperties","identify","clearUserProperties","setGroup","logRevenueV2","regenerateDeviceId","groupIdentify","onInit","onLogEvent","setTransport","getUserId","getSessionId"]
-
-      ;function v(e){function t(t){e[t]=function(){
-
-      e._q.push([t].concat(Array.prototype.slice.call(arguments,0)))}}
-
-      for(var n=0;n<d.length;n++){t(d[n])}}v(n);n.getInstance=function(e){
-
-      e=e?e.toLowerCase():"$default_instance";if(!n._iq[e]){n._iq[e]={_q:[]};v(n._iq[e])
-
-      }return n._iq[e]};e.amplitude=n})(window,document);
-
-
-
-      const AMPLITUDE_API_KEY = "baedfea7ed20819803495442322dcd4b";
-
-      amplitude.init(AMPLITUDE_API_KEY, null, {
-
-        defaultTracking: {
-
-          sessions: true,
-
-          pageViews: true,
-
-          formInteractions: false,
-
-          fileDownloads: true
-
-        }
-
-      });
-
-    </script>
+    <script>window.amplitude.add(window.sessionReplay.plugin({sampleRate: 1}));window.amplitude.init('baedfea7ed20819803495442322dcd4b', {"fetchRemoteConfig":true,"autocapture":{"attribution":true,"fileDownloads":true,"formInteractions":true,"pageViews":true,"sessions":true,"elementInteractions":true,"networkTracking":true,"webVitals":true,"frustrationInteractions":true}});</script>
 
     <!-- End Amplitude -->
 
@@ -626,6 +558,18 @@
 
                 <form id="access-form">
 
+                    <!-- Web3Forms Integration: Add your access key below -->
+
+                    <input type="hidden" name="access_key" value="d088a49e-b829-49df-8dac-0e179c498ace">
+
+                    <input type="hidden" name="subject" value="New Early Access Request from Axonix Labs">
+
+                    <input type="hidden" name="from_name" value="Axonix Labs Waitlist">
+
+                    <!-- End Web3Forms Integration -->
+
+
+
                     <div class="mb-4">
 
                         <label for="name" class="block text-sm font-medium text-slate-300 mb-2">Full Name</label>
@@ -732,11 +676,11 @@
 
         
 
-        // --- Amplitude Analytics Implementation ---
+        // --- Custom Amplitude Analytics Tracking ---
 
         let lastViewedSection = 'hero';
 
-        let formInteractionTracked = false;
+        let formInteractionStarted = false;
 
         let lastFocusedField = '';
 
@@ -754,7 +698,7 @@
 
                         lastViewedSection = sectionId;
 
-                        amplitude.logEvent('Section Viewed', { section_name: sectionId });
+                        window.amplitude.track('Section Viewed', { section_name: sectionId });
 
                     }
 
@@ -776,7 +720,7 @@
 
         function handleCTAClick(location) {
 
-            amplitude.logEvent('CTA Clicked', { button_location: location });
+            window.amplitude.track('CTA Clicked', { button_location: location });
 
             openModal();
 
@@ -796,9 +740,9 @@
 
             accessForm.reset();
 
-            amplitude.logEvent('Modal Opened');
+            window.amplitude.track('Modal Opened');
 
-            formInteractionTracked = false;
+            formInteractionStarted = false;
 
             lastFocusedField = '';
 
@@ -812,7 +756,7 @@
 
             setTimeout(() => modal.classList.add('hidden'), 300);
 
-            amplitude.logEvent('Modal Closed');
+            window.amplitude.track('Modal Closed');
 
         }
 
@@ -836,11 +780,9 @@
 
         function trackFormStart() {
 
-            if (!formInteractionTracked) {
+            if (!formInteractionStarted) {
 
-                amplitude.logEvent('Form Started');
-
-                formInteractionTracked = true;
+                formInteractionStarted = true;
 
             }
 
@@ -868,6 +810,10 @@
 
             e.preventDefault();
 
+            
+
+            // --- Action 1: Amplitude Analytics ---
+
             const userProperties = {
 
                 name: e.target.name.value,
@@ -878,15 +824,17 @@
 
             };
 
+            const identify = new window.amplitude.Identify();
 
+            identify.set('name', userProperties.name);
 
-            const identify = new amplitude.Identify().set('name', userProperties.name).set('company', userProperties.company).set('email', userProperties.email);
+            identify.set('company', userProperties.company);
 
-            amplitude.identify(identify);
+            identify.set('email', userProperties.email);
 
-            
+            window.amplitude.identify(identify);
 
-            amplitude.logEvent('Form Submitted', {
+            window.amplitude.track('Waitlist Submitted', {
 
                 company_name: userProperties.company
 
@@ -894,11 +842,49 @@
 
             
 
+            // --- Action 2: Web3Forms Email Notification (Fire and Forget) ---
+
+            const formData = new FormData(accessForm);
+
+            fetch('https://api.web3forms.com/submit', {
+
+                method: 'POST',
+
+                body: formData
+
+            })
+
+            .then(response => response.json())
+
+            .then(data => {
+
+                if (data.success) {
+
+                    console.log('Form successfully submitted to Web3Forms.');
+
+                } else {
+
+                    console.error('Web3Forms submission error:', data.message);
+
+                }
+
+            })
+
+            .catch(error => {
+
+                console.error('Network error during Web3Forms submission:', error);
+
+            });
+
+
+
+            // --- UI Update (Happens Immediately) ---
+
             formView.classList.add('hidden');
 
             successView.classList.remove('hidden');
 
-            formInteractionTracked = false;
+            formInteractionStarted = false; // Reset custom tracking
 
         });
 
@@ -906,21 +892,17 @@
 
         window.addEventListener('beforeunload', () => {
 
-            if (formInteractionTracked) {
+            if (formInteractionStarted) {
 
-                 amplitude.logEvent('Form Incomplete', {
+                 window.amplitude.track('Form Incomplete', {
 
-                    last_focused_field: lastFocusedField
+                    last_focused_field: lastFocusedField,
+
+                    last_viewed_section_before_exit: lastViewedSection
 
                 });
 
             }
-
-            amplitude.logEvent('Page Exited', {
-
-                last_viewed_section: lastViewedSection
-
-            });
 
         });
 
@@ -929,4 +911,6 @@
 </body>
 
 </html>
+
+
 
